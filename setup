@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# conscistack setup — register all skills with Claude Code
+set -e
+
+CS_DIR="$(cd "$(dirname "$0")" && pwd)"
+SKILLS_DIR="$HOME/.claude/skills"
+
+# Create skills directory if needed
+mkdir -p "$SKILLS_DIR"
+
+# Symlink conscistack itself
+ln -snf "$CS_DIR" "$SKILLS_DIR/conscistack"
+
+# Directories to skip (not skills)
+skip_dirs="gstack references templates node_modules .git"
+
+# Symlink each skill directory that contains a SKILL.md
+linked=()
+for skill_dir in "$CS_DIR"/*/; do
+  [ ! -d "$skill_dir" ] && continue
+  skill_name="$(basename "$skill_dir")"
+
+  # Skip non-skill directories
+  skip=false
+  for s in $skip_dirs; do
+    [ "$skill_name" = "$s" ] && skip=true && break
+  done
+  $skip && continue
+
+  # Only link directories with a SKILL.md
+  if [ -f "$skill_dir/SKILL.md" ]; then
+    target="$SKILLS_DIR/$skill_name"
+    if [ -L "$target" ] || [ ! -e "$target" ]; then
+      ln -snf "$CS_DIR/$skill_name" "$target"
+      linked+=("$skill_name")
+    else
+      echo "  skipping $skill_name (real file/dir exists at $target)"
+    fi
+  fi
+done
+
+echo ""
+echo "conscistack v$(cat "$CS_DIR/VERSION") ready."
+echo "  skills: ${linked[*]}"
+echo ""
+echo "Usage:"
+echo "  /manager <question>          — orchestrated multi-perspective analysis"
+echo "  /philosophical <question>    — direct specialist invocation"
+echo "  /qa-lead <framework>         — framework evaluation"
