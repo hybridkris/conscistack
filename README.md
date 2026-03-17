@@ -67,6 +67,8 @@ The folder structure is convention-based — any folder you add is automatically
 
 ## Installation
 
+### Option A: Claude Code (CLI)
+
 ```bash
 git clone https://github.com/hybridkris/conscistack.git ~/.claude/skills/conscistack
 cd ~/.claude/skills/conscistack
@@ -74,6 +76,28 @@ cd ~/.claude/skills/conscistack
 ```
 
 The setup script symlinks each skill into `~/.claude/skills/` where Claude Code discovers them automatically.
+
+### Option B: Claude Projects (Web)
+
+ConsciStack also works as a Claude Project on claude.ai — no CLI required.
+
+1. Create a new Project on [claude.ai](https://claude.ai)
+2. Paste the contents of [`projects-export/PROJECT_INSTRUCTIONS.md`](projects-export/PROJECT_INSTRUCTIONS.md) into the project's **Instructions**
+3. Upload all files from [`projects-export/knowledge-files/`](projects-export/knowledge-files/) to the project's **Files**
+
+That's it — 14 files total (7 specialists, 2 QA, 5 templates). See [`projects-export/SETUP.md`](projects-export/SETUP.md) for full details.
+
+**Usage in Claude Projects:**
+
+| Claude Code | Claude Projects |
+|-------------|-----------------|
+| `/manager What is consciousness?` | "What is consciousness?" |
+| `/manager framework <question>` | "framework: \<question\>" |
+| `/manager evaluate <claim>` | "evaluate: \<claim\>" |
+| `/manager critique <text>` | "critique: \<text\>" |
+| `/philosophical <question>` | "Using only the philosophical lens: \<question\>" |
+
+You can also bypass orchestration ("direct: just answer this") or request specific specialists ("analyze using only philosophical and neurological").
 
 ## Extending the Team
 
